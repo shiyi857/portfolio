@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>作品集管理后台</title>
+<style>
+:root{--bg:#0f1115;--sf:#171a21;--line:#262b36;--tx:#e8eaf0;--mu:#8b93a7;--acc:#89AACC}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font:14px/1.6 system-ui,"Microsoft YaHei",sans-serif;padding:24px}
+h1{font-size:20px;font-weight:600;margin-bottom:4px}
+.sub{color:var(--mu);font-size:13px;margin-bottom:20px}
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:20px;padding:14px 16px;background:var(--sf);border:1px solid var(--line);border-radius:12px;position:sticky;top:0;z-index:10}
+button{font:inherit;border:1px solid var(--line);background:#1e2330;color:var(--tx);padding:8px 14px;border-radius:8px;cursor:pointer;transition:.2s}
+button:hover{border-color:var(--acc);color:#fff}
+button.primary{background:linear-gradient(90deg,#89AACC,#4E85BF);border:0;color:#0b0f16;font-weight:600}
+button.danger{border-color:#5a2a2a;color:#ff9b9b}
+button.sm{padding:4px 9px;font-size:12px;border-radius:6px}
+section{margin-bottom:28px}
+h2{font-size:15px;color:var(--mu);letter-spacing:.1em;margin:0 0 12px;text-transform:uppercase}
+.card{display:grid;grid-template-columns:150px 1fr auto;gap:16px;background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;align-items:center}
+.thumb{width:150px;height:84px;border-radius:8px;overflow:hidden;background:#0a0c10;position:relative}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb span{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.6);padding:1px 6px;border-radius:6px;font-size:11px}
+.fields{display:grid;grid-template-columns:1fr 220px;gap:10px}
+label{display:block;font-size:12px;color:var(--mu);margin-bottom:4px}
+input[type=text],textarea{width:100%;background:#0d1016;border:1px solid var(--line);color:var(--tx);border-radius:8px;padding:8px 10px;font:inherit}
+textarea{min-height:64px;resize:vertical}
+.ops{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.exp{display:grid;grid-template-columns:150px 200px 140px 1fr auto;gap:10px;background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;align-items:start}
+.log{margin-top:16px;background:#0a0c10;border:1px solid var(--line);border-radius:10px;padding:12px;font-family:Consolas,monospace;font-size:12px;color:#9fb3cc;white-space:pre-wrap;max-height:280px;overflow:auto;display:none}
+.hint{color:var(--mu);font-size:12px}
+.prog{height:4px;background:#0d1016;border-radius:2px;overflow:hidden;margin-top:6px;display:none}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#89AACC,#4E85BF);transition:width .2s}
+</style>
+</head>
+<body>
+<h1>作品集管理后台</h1>
+<p class="sub">改完点「保存并上线」→ 自动提交并推送到 GitHub，1–2 分钟后线上更新。</p>
+
+<div class="bar">
+  <button class="primary" id="save">保存并上线</button>
+  <button id="reload">重新读取</button>
+  <span class="hint" id="state">就绪</span>
+</div>
+
+<section>
+  <h2>作品（<span id="wcount">0</span>）</h2>
+  <div id="works"></div>
+  <button id="addwork">＋ 新增作品（选择视频文件）</button>
+  <input type="file" id="wfile" accept="video/*" hidden>
+  <div class="prog" id="prog"><i></i></div>
+</section>
+
+<section>
+  <h2>工作履历（<span id="ecount">0</span>）</h2>
+  <div id="exp"></div>
+  <button id="addexp">＋ 新增一条履历</button>
+</section>
+
+<div class="log" id="log"></div>
+
+<script>
+var $=function(s){return document.querySelector(s)};
+var state={works:[],exp:[]};
+
+function mmss(t){t=Math.floor(t||0);return Math.floor(t/60)+':'+('0'+t%60).slice(-2)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function log(t){var el=$('#log');el.style.display='block';el.textContent=t;el.scrollTop=el.scrollHeight}
+function setState(t){$('#state').textContent=t}
+
+function render(){
+  $('#wcount').textContent=state.works.length;
+  $('#works').innerHTML=state.works.map(function(w,i){
+    return '<div class="card" data-i="'+i+'">'+
+      '<div class="thumb">'+(w.p?'<img src="'+esc(w.p)+'?t='+Date.now()+'" onerror="this.style.display=\'none\'">':'')+'<span>'+mmss(w.d)+'</span></div>'+
+      '<div class="fields">'+
+        '<div><label>标题</label><input type="text" data-k="t" value="'+esc(w.t)+'"></div>'+
+        '<div><label>分类</label><input type="text" data-k="c" value="'+esc(w.c)+'"></div>'+
+      '</div>'+
+      '<div class="ops">'+
+        '<button class="sm" data-act="video">换视频</button>'+
+        '<button class="sm" data-act="cover">重抽封面</button>'+
+        '<button class="sm danger" data-act="del">删除</button>'+
+        '<button class="sm" data-act="up">上移</button>'+
+      '</div></div>'}).join('');
+  $('#ecount').textContent=state.exp.length;
+  $('#exp').innerHTML=state.exp.map(function(e,i){
+    return '<div class="exp" data-i="'+i+'">'+
+      '<div><label>时间</label><input type="text" data-k="time" value="'+esc(e.time)+'"></div>'+
+      '<div><label>单位</label><input type="text" data-k="company" value="'+esc(e.company)+'"></div>'+
+      '<div><label>职位</label><input type="text" data-k="role" value="'+esc(e.role)+'"></div>'+
+      '<div><label>描述</label><textarea data-k="desc">'+esc(e.desc)+'</textarea></div>'+
+      '<div class="ops"><button class="sm danger" data-act="del">删除</button></div></div>'}).join('');
+}
+
+// 输入同步
+document.addEventListener('input',function(e){
+  var t=e.target,k=t.dataset&&t.dataset.k;if(!k)return;
+  var card=t.closest('.card'),row=t.closest('.exp');
+  if(card){state.works[+card.dataset.i][k]=t.value}
+  else if(row){state.exp[+row.dataset.i][k]=t.value}
+});
+
+function upload(file,onDone,onFail){
+  var xhr=new XMLHttpRequest();
+  xhr.open('POST','/api/upload?name='+encodeURIComponent(file.name));
+  var p=$('#prog');p.style.display='block';p.querySelector('i').style.width='0%';
+  xhr.upload.onprogress=function(e){if(e.lengthComputable)p.querySelector('i').style.width=(e.loaded/e.total*100)+'%'};
+  xhr.onload=function(){
+    p.style.display='none';
+    try{var r=JSON.parse(xhr.responseText);xhr.status===200?onDone(r):onFail(r.err||xhr.statusText)}catch(e){onFail(xhr.responseText||'解析失败')}
+  };
+  xhr.onerror=function(){p.style.display='none';onFail('上传失败')};
+  xhr.send(file);
+}
+
+$('#addwork').onclick=function(){$('#wfile').value='';$('#wfile').click()};
+$('#wfile').onchange=function(){
+  var f=this.files[0];if(!f)return;
+  setState('上传中…');
+  upload(f,function(r){
+    state.works.push({t:f.name.replace(/\.[^.]+$/,''),c:'其它',d:r.d,v:r.v,p:r.p,aw:r.aw,ah:r.ah});
+    render();setState('已加入，记得点保存并上线');
+  },function(err){setState('上传失败');log(err)});
+};
+
+$('#works').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-act]');if(!b)return;
+  var card=b.closest('.card'),i=+card.dataset.i,w=state.works[i];
+  if(b.dataset.act==='del'){
+    if(!confirm('删除「'+w.t+'」？'))return;
+    state.works.splice(i,1);
+    fetch('/api/delete',{method:'POST',body:JSON.stringify({paths:[w.v,w.p].filter(Boolean)})});
+    render();
+  }else if(b.dataset.act==='up'){
+    if(i>0){var t=state.works[i-1];state.works[i-1]=state.works[i];state.works[i]=t;render()}
+  }else if(b.dataset.act==='cover'){
+    setState('重抽封面…');
+    fetch('/api/cover?v='+encodeURIComponent(w.v)).then(function(r){return r.json()}).then(function(r){
+      if(r.ok){w.p=r.p;render();setState('封面已更新')}else{setState('抽帧失败');log(r.err||'')}
+    });
+  }else if(b.dataset.act==='video'){
+    var inp=document.createElement('input');inp.type='file';inp.accept='video/*';
+    inp.onchange=function(){
+      var f=inp.files[0];if(!f)return;
+      setState('上传中…');
+      upload(f,function(r){
+        state.works[i].v=r.v;state.works[i].p=r.p;state.works[i].d=r.d;
+        state.works[i].aw=r.aw;state.works[i].ah=r.ah;
+        render();setState('视频已替换，记得点保存并上线');
+      },function(err){setState('上传失败');log(err)});
+    };
+    inp.click();
+  }
+});
+
+$('#addexp').onclick=function(){state.exp.unshift({time:'',company:'',role:'',desc:''});render()};
+$('#exp').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-act]');if(!b)return;
+  var row=b.closest('.exp');
+  state.exp.splice(+row.dataset.i,1);render();
+});
+
+$('#reload').onclick=load;
+$('#save').onclick=function(){
+  setState('保存中…');
+  fetch('/api/save',{method:'POST',body:JSON.stringify(state)}).then(function(r){return r.json()}).then(function(r){
+    log('保存: '+(r.ok?'成功':'失败')+'\n'+(r.git||r.err||''));
+    setState('提交完成，正在推送…');
+    return fetch('/api/push',{method:'POST'}).then(function(x){return x.json()});
+  }).then(function(r){
+    if(!r)return;
+    log('推送: '+(r.ok?'成功':'失败')+'\n'+(r.git||''));
+    setState(r.ok?'已上线（1–2 分钟后刷新网页）':'推送失败，检查 VPN');
+  }).catch(function(e){setState('出错');log(String(e))});
+};
+
+function load(){
+  fetch('/api/data').then(function(r){return r.json()}).then(function(d){
+    state.works=d.works||[];state.exp=d.exp||[];render();setState('已读取');
+  }).catch(function(e){setState('读取失败');log(String(e))});
+}
+load();
+</script>
+</body>
+</html>
