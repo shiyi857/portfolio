@@ -329,6 +329,20 @@ h1.hname{font-size:clamp(64px,min(15vw,22vh),250px)}
 .c-bar i{position:relative}
 .fp-media.buffering::after{content:"";position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;animation:fpspin .8s linear infinite;z-index:5;pointer-events:none}
 @keyframes fpspin{to{transform:rotate(360deg)}}
+/* ===== 手机端：导航收窄、首屏不再拉高 ===== */
+@media(max-width:700px){
+ .nav,.nav.top{padding:calc(10px + env(safe-area-inset-top,0px)) 8px 0;padding-right:8px;justify-content:center}
+ .pill{padding:5px;max-width:calc(100vw - 12px);overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+ .pill::-webkit-scrollbar{display:none}
+ .logo{width:32px;height:32px;font-size:14px;flex:none}
+ .div,.say{display:none}
+ .nl{padding:6px 8px;font-size:12px;letter-spacing:0;white-space:nowrap;flex:none}
+ .hero{min-height:0;height:auto;padding-bottom:20px}
+ .hero-in{padding-top:70px;padding-bottom:12px}
+ .sec{padding:88px 0 32px}
+ .works-sec .head{margin-bottom:56px}
+ .head h2{font-size:46px}
+}
 video{-webkit-touch-callout:none}img{-webkit-user-drag:none;user-select:none}
 /* ===== iOS / 移动端适配 ===== */
 @supports(height:100svh){
