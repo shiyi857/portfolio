@@ -1,16 +1,84 @@
 {
   "works": [
-    {"t":"骨源生物 · 科技成果宣传片","c":"企业宣传片","d":315.60,"v":"assets/works/guyuan.mp4","p":"assets/works/guyuan-cover.webp","aw":1920,"ah":1080},
-    {"t":"超临界二氧化碳 · 三维技术演示","c":"三维动画","d":205.92,"v":"assets/works/sco2.mp4","p":"assets/works/sco2-cover.webp","aw":1920,"ah":1080},
-    {"t":"华西十二时辰 · 医院品牌片","c":"医院品牌片","d":356.40,"v":"assets/works/huaxi12.mp4","p":"assets/works/huaxi12-cover.webp","aw":2538,"ah":1080},
-    {"t":"紧致抗皱面膜 · 竖屏广告","c":"产品广告","d":98.84,"v":"assets/works/mask.mp4","p":"assets/works/mask-cover.webp","aw":2160,"ah":3840},
-    {"t":"露白茶清 · 白露节气片","c":"节气品牌片","d":89.68,"v":"assets/works/bailu.mp4","p":"assets/works/bailu-cover.webp","aw":1920,"ah":1080},
-    {"t":"产程进展 · 医疗二维动画","c":"二维动画","d":345.19,"v":"assets/works/chancheng.mp4","p":"assets/works/chancheng-cover.webp","aw":1920,"ah":1080}
+    {
+      "t": "骨源生物 · 科技成果宣传片",
+      "c": "企业宣传片",
+      "d": 315.6,
+      "v": "assets/works/guyuan.mp4",
+      "p": "assets/works/guyuan-cover.webp",
+      "aw": 1920,
+      "ah": 1080
+    },
+    {
+      "t": "超临界二氧化碳 · 三维技术演示",
+      "c": "三维动画",
+      "d": 205.92,
+      "v": "assets/works/sco2.mp4",
+      "p": "assets/works/sco2-cover.webp",
+      "aw": 1920,
+      "ah": 1080
+    },
+    {
+      "t": "华西十二时辰 · 医院品牌片",
+      "c": "医院品牌片",
+      "d": 356.4,
+      "v": "assets/works/huaxi12.mp4",
+      "p": "assets/works/huaxi12-cover.webp",
+      "aw": 2538,
+      "ah": 1080
+    },
+    {
+      "t": "紧致抗皱面膜 · 竖屏广告",
+      "c": "产品广告",
+      "d": 98.84,
+      "v": "assets/works/mask.mp4",
+      "p": "assets/works/mask-cover.webp",
+      "aw": 2160,
+      "ah": 3840
+    },
+    {
+      "t": "露白茶清 · 白露节气片",
+      "c": "节气品牌片",
+      "d": 89.68,
+      "v": "assets/works/bailu.mp4",
+      "p": "assets/works/bailu-cover.webp",
+      "aw": 1920,
+      "ah": 1080
+    },
+    {
+      "t": "产程进展 · 医疗二维动画",
+      "c": "二维动画",
+      "d": 345.19,
+      "v": "assets/works/chancheng.mp4",
+      "p": "assets/works/chancheng-cover.webp",
+      "aw": 1920,
+      "ah": 1080
+    }
   ],
   "exp": [
-    {"time":"2024.03 — 至今","company":"成都有可奉告有限公司","role":"后期剪辑","desc":"负责各类宣传片的全流程后期：剪辑、特效、调色，并将 AI 工具用于辅助创作。"},
-    {"time":"2019 — 2024","company":"成都三三九广告有限公司","role":"后期制作","desc":"负责项目后期剪辑、音效、特效与合成，保障成片质量；参与现场拍摄支持与场景调度。"},
-    {"time":"2017 — 2018","company":"成都驾考 S 游戏有限公司","role":"游戏建模师","desc":"分配并跟进美术任务，协调设计、制作细节、表现方式与游戏体验。"},
-    {"time":"2016 — 2017","company":"成都汇众益智学院","role":"3D 手绘游戏场景","desc":"主修三维设计与绘画、摄像技法、非线性编辑、三维动画制作等。"}
+    {
+      "time": "2024.03 — 至今",
+      "company": "成都有可奉告有限公司",
+      "role": "后期剪辑",
+      "desc": "负责各类宣传片的全流程后期：剪辑、特效、调色，并将 AI 工具用于辅助创作。"
+    },
+    {
+      "time": "2019 — 2024",
+      "company": "成都三三九广告有限公司",
+      "role": "后期制作",
+      "desc": "负责项目后期剪辑、音效、特效与合成，保障成片质量；参与现场拍摄支持与场景调度。"
+    },
+    {
+      "time": "2017 — 2018",
+      "company": "成都驾考 S 游戏有限公司",
+      "role": "游戏建模师",
+      "desc": "分配并跟进美术任务，协调设计、制作细节、表现方式与游戏体验。"
+    },
+    {
+      "time": "2016 — 2017",
+      "company": "成都汇众益智学院",
+      "role": "3D 手绘游戏场景",
+      "desc": "主修三维设计与绘画、摄像技法、非线性编辑、三维动画制作等。"
+    }
   ]
 }
